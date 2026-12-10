@@ -5,7 +5,7 @@ import Reveal from "./Reveal";
 
 const empty = { name: "", email: "", message: "", website: "" };
 const field =
-  "mt-2 w-full rounded-lg border border-white/40 bg-ink/60 px-4 py-3 text-paper placeholder:text-mist/50 focus:border-amber focus:outline-none";
+  "mt-2 w-full rounded-lg border border-white/40 bg-ink/60 px-4 py-3 text-paper placeholder:text-mist/50 focus:border-amber focus:outline-hidden";
 
 export default function Contact() {
   const [form, setForm] = useState(empty);

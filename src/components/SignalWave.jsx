@@ -133,7 +133,7 @@ export default function SignalWave() {
     <div aria-hidden="true" className="relative">
       <canvas ref={canvasRef} className="block h-28 w-full sm:h-40" />
       <div className="wrap relative">
-        <div className="flex justify-between font-mono text-xs uppercase tracking-[0.2em] text-mist sm:text-[13px]">
+        <div className="flex justify-between font-mono text-xs uppercase tracking-[0.2em] text-mist sm:text-[13px]/4">
           <span>The demo</span>
           <span className="text-mint">Evaluated and checked</span>
         </div>
