@@ -1,49 +1,21 @@
-import React, { useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { useState } from "react";
 import emailjs from "@emailjs/browser";
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { links } from "../content";
+import Reveal from "./Reveal";
 
-import { styles } from "../styles";
-import { SectionWrapper } from "../hoc";
-import { slideIn } from "../utils/motion";
+const empty = { name: "", email: "", message: "" };
+const field =
+  "mt-2 w-full rounded-lg border border-white/15 bg-ink/60 px-4 py-3 text-paper placeholder:text-mist/50 focus:border-amber focus:outline-none";
 
-const Contact = () => {
-  const formRef = useRef();
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+export default function Contact() {
+  const [form, setForm] = useState(empty);
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
 
-  const [loading, setLoading] = useState(false);
+  const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleChange = (e) => {
-    const { target } = e;
-    const { name, value } = target;
-
-    setForm({
-      ...form,
-      [name]: value,
-    });
-  };
-
-  const handleSubmit = (e) => {
+  const onSubmit = (e) => {
     e.preventDefault();
-    setLoading(true);
-    if(!form.message.trim()) {
-      setLoading(false);
-      toast.error("Please enter your message.", {
-        className: "custom-toastify-toast",
-        progressClassName: "custom-toastify-progress-bar",
-        closeButton: ({ closeToast }) => (
-          <button onClick={closeToast} className="custom-toastify-close-button">
-            X
-          </button>
-        ),
-      });
-      return;
-    }
+    setStatus("sending");
     emailjs
       .send(
         import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
@@ -59,92 +31,72 @@ const Contact = () => {
       )
       .then(
         () => {
-          setLoading(false);
-          toast.success("Thank you. I will get back to you as soon as possible.", {
-            className: "custom-toastify-toast",
-            progressClassName: "custom-toastify-progress-bar",
-            closeButton: ({ closeToast }) => (
-              <button onClick={closeToast} className="custom-toastify-close-button">
-                ✖
-              </button>
-            ),
-          });
-          setForm({
-            name: "",
-            email: "",
-            message: "",
-          });
+          setForm(empty);
+          setStatus("sent");
         },
         (error) => {
-          setLoading(false);
           console.error(error);
-
-          alert("Ahh, something went wrong. Please try again.");
+          setStatus("error");
         }
       );
   };
 
   return (
-    <div
-      className={`xl:mt-12 flex xl:flex-row flex-col-reverse justify-center gap-10 overflow-hidden`}
-    >
-      <motion.div
-        variants={slideIn("left", "tween", 0.2, 1)}
-        className="flex-[0.75] bg-slate-800 p-8 rounded-2xl"
-      >
-        <p className={styles.sectionSubText}>Get in touch</p>
-        <h3 className={styles.sectionHeadText}>Contact.</h3>
-
-        <form
-          ref={formRef}
-          onSubmit={handleSubmit}
-          className="mt-12 flex flex-col gap-8"
-        >
-          <label className="flex flex-col">
-            <span className="text-white font-medium mb-4">Your Name</span>
-            <input
-              type="text"
-              name="name"
-              value={form.name}
-              onChange={handleChange}
-              placeholder="What's your good name?"
-              className="bg-slate-900 py-4 px-6 placeholder:text-secondary text-white border-gray-900 focus:border-white rounded-lg font-medium"
-            />
-          </label>
-          <label className="flex flex-col">
-            <span className="text-white font-medium mb-4">Your email</span>
-            <input
-              type="email"
-              name="email"
-              value={form.email}
-              onChange={handleChange}
-              placeholder="What's your email address?"
-              className="bg-slate-900  py-4 px-6 placeholder:text-secondary border border-gray-900 focus:border-white text-white rounded-lg outline-none font-medium"
-            />
-          </label>
-          <label className="flex flex-col">
-            <span className="text-white font-medium mb-4">Your Message</span>
-            <textarea
-              rows={7}
-              name="message"
-              value={form.message}
-              onChange={handleChange}
-              placeholder="What you want to say?"
-              className="bg-slate-900  py-4 px-6 placeholder:text-secondary text-white border-gray-900 focus:border-white rounded-lg font-medium"
-            />
-          </label>
-
-          <button
-            type="submit"
-            className="bg-slate-900 py-3 px-8 hover:scale-105 transition-transform duration-300 hover:bg-slate-700 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary"
-          >
-            {loading ? "Sending..." : "Send"}
-          </button>
-        </form>
-        <ToastContainer className="mt-20" />
-      </motion.div>
-    </div>
+    <section id="contact" className="bg-ink py-20 text-paper sm:py-28">
+      <div className="wrap grid gap-12 lg:grid-cols-2 lg:gap-20">
+        <Reveal>
+          <p className="eyebrow text-amber">Contact</p>
+          <h2 className="h2 mt-4">Have an AI system that has to work? Let&rsquo;s talk.</h2>
+          <p className="mt-5 max-w-md text-lg leading-relaxed text-mist">
+            Send a note about the role, the project or the problem. You can also find me on LinkedIn and GitHub.
+          </p>
+          <div className="mt-8 flex gap-6 text-sm font-medium">
+            <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="underline decoration-white/30 underline-offset-4 hover:decoration-amber">
+              LinkedIn <span aria-hidden="true">↗</span>
+            </a>
+            <a href={links.github} target="_blank" rel="noopener noreferrer" className="underline decoration-white/30 underline-offset-4 hover:decoration-amber">
+              GitHub <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </Reveal>
+        <Reveal delay={100}>
+          <form onSubmit={onSubmit} className="rounded-2xl bg-deep p-6 ring-1 ring-white/10 sm:p-8">
+            <label className="block text-sm font-medium">
+              Your name
+              <input type="text" name="name" required autoComplete="name" value={form.name} onChange={onChange} className={field} />
+            </label>
+            <label className="mt-5 block text-sm font-medium">
+              Your email
+              <input type="email" name="email" required autoComplete="email" value={form.email} onChange={onChange} className={field} />
+            </label>
+            <label className="mt-5 block text-sm font-medium">
+              Message
+              <textarea name="message" required rows={5} value={form.message} onChange={onChange} className={field} />
+            </label>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <button type="submit" disabled={status === "sending"} className="btn disabled:opacity-60">
+                {status === "sending" ? "Sending…" : "Send message"}
+              </button>
+              <p role="status" className="text-sm">
+                {status === "sent" && <span className="text-mint">Thank you. Your message is on its way.</span>}
+                {status === "error" && (
+                  <span className="text-amber">
+                    That did not send. Please message me on{" "}
+                    <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="underline">
+                      LinkedIn
+                    </a>{" "}
+                    instead.
+                  </span>
+                )}
+              </p>
+            </div>
+          </form>
+        </Reveal>
+      </div>
+      <footer className="wrap mt-20 flex flex-wrap justify-between gap-3 border-t border-white/10 pt-6 font-mono text-xs text-mist/70">
+        <span>© 2026 Hamza Shueib</span>
+        <span>Every visual on this page is drawn in code.</span>
+      </footer>
+    </section>
   );
-};
-
-export default SectionWrapper(Contact, "contact");
+}

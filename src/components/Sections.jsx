@@ -1,0 +1,123 @@
+import { education, enterprise, experience, principles, skills, testimonials } from "../content";
+import Reveal from "./Reveal";
+
+export function Enterprise() {
+  return (
+    <section id="enterprise" className="bg-ink py-20 text-paper sm:py-28">
+      <div className="wrap">
+        <Reveal>
+          <p className="eyebrow text-amber">Enterprise AI</p>
+          <h2 className="h2 mt-4 max-w-3xl">The day job: AI inside a public pension system.</h2>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-mist">{enterprise.role}.</p>
+          <p className="mt-1 font-mono text-xs text-mist/70">{enterprise.note}</p>
+        </Reveal>
+        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl bg-white/10 md:grid-cols-2 lg:grid-cols-3">
+          {enterprise.items.map((item, i) => (
+            <Reveal key={item.title} delay={(i % 3) * 80} className="flex flex-col bg-deep p-7">
+              <h3 className="font-display text-xl font-medium leading-snug">{item.title}</h3>
+              <p className="mt-3 flex-1 text-[15px] leading-relaxed text-mist">{item.body}</p>
+              {item.status && (
+                <p className="mt-5 w-fit rounded-full border border-amber/40 px-3 py-1 font-mono text-[11px] tracking-wide text-amber">
+                  Status: {item.status}
+                </p>
+              )}
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Approach() {
+  return (
+    <section id="approach" className="bg-paper py-20 sm:py-28">
+      <div className="wrap">
+        <Reveal>
+          <p className="eyebrow text-pine">Approach</p>
+          <h2 className="h2 mt-4 max-w-3xl">How I decide what AI should and should not do.</h2>
+        </Reveal>
+        <div className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {principles.map((item, i) => (
+            <Reveal key={item.title} delay={i * 80} className="border-t border-char/20 pt-5">
+              <h3 className="font-display text-xl font-medium leading-snug">{item.title}</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-stone">{item.body}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Experience() {
+  return (
+    <section id="experience" className="bg-sand py-20 sm:py-28">
+      <div className="wrap grid gap-14 lg:grid-cols-[1.6fr_1fr] lg:gap-20">
+        <div>
+          <Reveal>
+            <p className="eyebrow text-pine">Experience</p>
+            <h2 className="h2 mt-4">Where I have worked.</h2>
+          </Reveal>
+          <ol className="mt-10">
+            {experience.map((job) => (
+              <Reveal as="li" key={job.role + job.dates} className="grid gap-1 border-t border-char/15 py-6 sm:grid-cols-[11rem_1fr] sm:gap-6">
+                <p className="font-mono text-xs leading-6 text-stone">{job.dates}</p>
+                <div>
+                  <h3 className="font-semibold">
+                    {job.role} <span className="font-normal text-stone">· {job.org}</span>
+                  </h3>
+                  {job.body && <p className="mt-2 text-[15px] leading-relaxed text-char/80">{job.body}</p>}
+                </div>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+        <Reveal className="lg:pt-24">
+          <h3 className="eyebrow text-pine">Education</h3>
+          <ul className="mt-4 space-y-2 text-[15px] text-char/85">
+            {education.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+          {skills.map((group) => (
+            <div key={group.label} className="mt-9">
+              <h3 className="eyebrow text-pine">{group.label}</h3>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <li key={item} className="chip border-char/20 text-char/80">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export function Testimonials() {
+  return (
+    <section className="bg-paper py-20 sm:py-28">
+      <div className="wrap">
+        <Reveal>
+          <p className="eyebrow text-pine">In their words</p>
+          <h2 className="h2 mt-4 max-w-3xl">From people I have worked with.</h2>
+        </Reveal>
+        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+          {testimonials.map((item, i) => (
+            <Reveal as="figure" key={item.name} delay={i * 80} className="flex flex-col rounded-2xl border border-char/10 bg-white/60 p-7">
+              <blockquote className="flex-1 font-display text-xl leading-snug">&ldquo;{item.quote}&rdquo;</blockquote>
+              <figcaption className="mt-6 text-sm">
+                <span className="font-semibold">{item.name}</span>
+                <span className="block text-stone">{item.title}</span>
+              </figcaption>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
