@@ -54,26 +54,25 @@
   @apply rounded-full border px-3 py-1.5 text-sm font-medium;
 }
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
-  }
+/* Unlayered, as before the upgrade, so these still override utilities. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
 
-  body {
-    @apply bg-ink font-sans text-char antialiased;
-  }
+body {
+  @apply bg-ink font-sans text-char antialiased;
+}
 
-  ::selection {
-    background: #f0b34a;
-    color: #0a0e13;
-  }
+::selection {
+  background: #f0b34a;
+  color: #0a0e13;
+}
 
-  :focus-visible {
-    outline: 2px solid #f0b34a;
-    outline-offset: 3px;
-    border-radius: 4px;
-  }
+:focus-visible {
+  outline: 2px solid #f0b34a;
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 /* Hero: rich before any script runs. */

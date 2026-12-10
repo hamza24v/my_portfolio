@@ -77,10 +77,10 @@ function ServeScreen() {
         </span>
       </div>
       <div className="mt-6 space-y-3 text-sm sm:text-base">
-        <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-panel px-4 py-3 text-paper">
+        <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-xs bg-panel px-4 py-3 text-paper">
           Can I get an iced latte and a chicken wrap?
         </p>
-        <p className="w-fit max-w-[85%] rounded-2xl rounded-bl-sm bg-amber px-4 py-3 text-ink">
+        <p className="w-fit max-w-[85%] rounded-2xl rounded-bl-xs bg-amber px-4 py-3 text-ink">
           Added both. Would you like oat milk in the latte?
         </p>
       </div>
