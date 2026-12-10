@@ -1,6 +1,6 @@
 import Hero from "./components/Hero";
 import Work from "./components/Work";
-import { Approach, Enterprise, Experience, Testimonials } from "./components/Sections";
+import { Approach, Enterprise, Experience, Services, Testimonials } from "./components/Sections";
 import Contact from "./components/Contact";
 
 export default function App() {
@@ -8,6 +8,7 @@ export default function App() {
     <>
       <Hero />
       <main>
+        <Services />
         <Work />
         <Enterprise />
         <Approach />

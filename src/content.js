@@ -2,10 +2,41 @@
 // product sites (fahmai.app, serveos.ai) or the previous version of this site.
 
 export const nav = [
+  { id: "services", label: "Services" },
   { id: "work", label: "Work" },
-  { id: "enterprise", label: "Enterprise AI" },
   { id: "approach", label: "Approach" },
   { id: "experience", label: "Experience" },
+];
+
+// What clients can hire me for. Proof lines cite only freelance, fellowship and
+// own-product work, never the OPERS day job (outside-work conflict rule).
+export const services = [
+  {
+    title: "AI assistants and agents",
+    body: "An assistant that answers from your own documents and systems, with a test set you can rerun so you know when it is wrong.",
+    proof: "ServeOS agents answer from each venue's own menu, and the Headstarter apps used retrieval over custom data (RAG).",
+  },
+  {
+    title: "Voice and real-time AI",
+    body: "Voice ordering, live captions, real-time translation: products that listen and respond while people are still talking.",
+    proof: "I build ServeOS, voice ordering that is live in restaurants and cafés, and Fahm AI, real-time translation.",
+  },
+  {
+    title: "Web apps and MVPs",
+    body: "A working product from a blank page: front end, back end, sign-in, payments and deployment.",
+    proof: "Five AI apps shipped in one fellowship with Stripe payments, and a Square payments integration for ServeOS.",
+  },
+  {
+    title: "Rescue and speed-up",
+    body: "An app that stalled, slowed down or lost its developer. I get it running, find the slow parts and fix them.",
+    proof: "I revived a search tool that had been dormant for over a year and made its large searches 5.5× faster.",
+  },
+];
+
+export const process = [
+  { title: "Tell me the problem", body: "Send a few lines about what you need and by when. A rough idea is enough." },
+  { title: "Get a written scope", body: "Before any work starts you get the scope in writing: what will be built, what will not, and how we will know it works." },
+  { title: "See it working early", body: "I build in short milestones and show you working software at each one, so there are no surprises at the end." },
 ];
 
 export const links = {
@@ -105,30 +136,55 @@ export const experience = [
     role: "AI Solutions Analyst",
     org: "OPERS",
     dates: "Jul 2026 – present",
-    body: "Enterprise AI agents, evaluation and developer enablement. Official job title: Full Stack Developer I.",
+    body: "Enterprise AI agents, evaluation and developer enablement, working with Governance, HR and IT. Official job title: Full Stack Developer I. The projects are described under Enterprise AI above.",
   },
   {
     role: "Full Stack Developer I",
     org: "OPERS",
     dates: "Dec 2024 – Jul 2026",
-    body: "Built and maintained high-traffic authentication APIs in Spring Boot. Chosen by the CTO to lead an in-house NIST authorization framework app on Okta. Launched an internal AI hub, wrote GitHub Copilot best practices, delivered IT-wide AI training, and built the first Copilot agent for ADA accessibility.",
+    points: [
+      "Built and maintained high-traffic authentication APIs in Spring Boot, with error handling and logging built for scale.",
+      "Chosen by the CTO to lead an in-house NIST authorization framework app on Okta. Its policy decision point is projected to be the most-called API in the organization.",
+      "Built the organization's first internal MCP server, securely connecting AI systems to enterprise APIs.",
+      "Launched an internal AI hub, wrote GitHub Copilot best practices and delivered IT-wide AI training as part of the CTO-led AI task force.",
+      "Built the first Copilot agent for ADA accessibility, rolled out to all Angular developers.",
+      "Joined a major Angular and Spring Boot registration redesign early and contributed from the start.",
+    ],
+    why: "This is where the AI work began. The training, the Copilot agent and the MCP server led to the move into a full-time AI role.",
   },
   {
     role: "Software Engineer Fellow",
     org: "Headstarter",
     dates: "Jul – Sep 2024",
-    body: "Built 5 AI apps and APIs with Next.js, OpenAI, Pinecone (RAG) and the Stripe API.",
+    points: [
+      "Built 5 AI apps and APIs with Next.js, OpenAI, Pinecone (RAG) and the Stripe API.",
+      "Led and mentored a team of 3 fellows in Git practices and the MVC pattern, until they could run a full project from blueprint to launch within 4 weeks.",
+    ],
+    why: "Five builds in three months was practice at shipping small AI products end to end, including payments.",
   },
   {
     role: "Full Stack Web Developer, contract",
     org: "Conifer Point",
     dates: "Oct 2023 – Apr 2024",
-    body: "Revived a dormant molecule lookup application with React and AWS Lambda (Python), and reworked its GraphQL layer to make large-molecule searches 5.5× faster.",
+    points: [
+      "Took over a molecule lookup application that had sat dormant for over a year and got development moving again, using React and AWS Lambda (Python).",
+      "Reworked the dormant GraphQL layer for complex queries, making large-molecule searches 5.5× faster.",
+      "Optimized SQLAlchemy and MySQL queries, cutting average search times by 60%.",
+      "Upgraded the data sources to their latest versions, deployed them to AWS S3 and migrated the data to a new database system.",
+      "Tracked down EC2 instance crashes and improved AWS Route 53 routing, which improved uptime.",
+    ],
+    why: "With the tool working again, the CEO restarted a funding request for it.",
   },
   {
     role: "Software Engineer Intern",
     org: "HomeTown Ticketing",
     dates: "Jun – Aug 2023",
+    points: [
+      "Fixed a stale-session bug that had lasted two years by integrating the Clerk sign-out API in both mobile apps, which are separate codebases: Android in Java and iOS in Swift.",
+      "Worked directly with clients to troubleshoot website issues and manage content embeds, and automated database operations in PHP.",
+      "Delivered features in an agile team with mobile engineers, UX designers and product managers.",
+    ],
+    why: "Signing out became reliable on both platforms. It was also a first lesson in learning an unfamiliar codebase quickly: Swift and Xcode were new to me that summer.",
   },
 ];
 
