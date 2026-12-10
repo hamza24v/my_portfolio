@@ -29,7 +29,7 @@ function Nav() {
             </a>
           ))}
         </nav>
-        <a href="#contact" className="btn px-5 py-2">
+        <a href="#contact" className="btn px-5 py-2.5">
           Get in touch
         </a>
       </div>
@@ -44,14 +44,14 @@ export default function Hero() {
       <section id="top" className="hero relative flex flex-col overflow-hidden text-paper">
         <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0" />
         <div className="wrap relative flex flex-1 flex-col justify-center pb-10 pt-28 sm:pt-36">
-          <p className="eyebrow text-amber">AI solutions analyst and full-stack engineer · Columbus, Ohio</p>
+          <p className="eyebrow text-amber">Enterprise AI and live AI products · Columbus, Ohio</p>
           <h1 className="mt-6 max-w-4xl font-display text-[2.75rem] font-medium leading-[1.04] tracking-tight sm:text-7xl lg:text-[5.25rem]">
             AI that holds up <em className="font-normal italic text-mint">outside the demo.</em>
           </h1>
           <p className="mt-7 max-w-2xl text-lg leading-relaxed text-mist sm:text-xl">
-            I&rsquo;m Hamza Shueib. By day I build enterprise AI agents with evaluation suites and human sign-off
-            built in. On nights and weekends I build and run two live AI products: voice ordering for restaurants
-            and live translation for Islamic gatherings.
+            I&rsquo;m Hamza Shueib. By day I build and evaluate AI agents inside a public pension system, with
+            people keeping the decision. On nights and weekends I build and run two live products: voice ordering
+            for restaurants and live translation for Islamic gatherings.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
             <a href="#contact" className="btn">

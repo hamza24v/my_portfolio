@@ -14,7 +14,7 @@ export default {
         mist: "#9aa7b4",
         amber: "#f0b34a",
         mint: "#58d6a9",
-        pine: "#1f7a5c",
+        pine: "#17614a",
       },
       fontFamily: {
         display: ['"Fraunces Variable"', "Georgia", "serif"],

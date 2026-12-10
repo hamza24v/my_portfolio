@@ -93,7 +93,7 @@ export default function Contact() {
           </form>
         </Reveal>
       </div>
-      <footer className="wrap mt-20 flex flex-wrap justify-between gap-3 border-t border-white/10 pt-6 font-mono text-xs text-mist/70">
+      <footer className="wrap mt-20 flex flex-wrap justify-between gap-3 border-t border-white/10 pt-6 font-mono text-xs text-mist">
         <span>© 2026 Hamza Shueib</span>
         <span>Every visual on this page is drawn in code.</span>
       </footer>

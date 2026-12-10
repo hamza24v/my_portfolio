@@ -65,7 +65,7 @@ function FahmScreen() {
 function ServeScreen() {
   return (
     <div aria-hidden="true" className="rounded-2xl bg-deep p-5 shadow-2xl shadow-black/30 ring-1 ring-white/10 sm:p-7">
-      <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-mist/70">
+      <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-mist">
         <span>Guest ordering · Table 12</span>
         <span className="flex h-4 items-center gap-[3px]">
           {[0, 1, 2, 3, 4, 5, 6].map((i) => (
@@ -82,7 +82,7 @@ function ServeScreen() {
         </p>
       </div>
       <div className="mt-6 rounded-xl border border-white/10 bg-ink/60 p-4">
-        <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-mist/70">
+        <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-mist">
           <span>Your order</span>
           <span className="text-mint">Sent to the counter</span>
         </div>
@@ -141,6 +141,7 @@ function Project({ project, isFlipped }) {
       </div>
       <div className={isFlipped ? "lg:order-1" : ""}>
         <Screen />
+        <p className="mt-3 text-center font-mono text-[11px] text-stone">{project.screenNote}</p>
       </div>
     </Reveal>
   );
@@ -153,9 +154,9 @@ export default function Work() {
       <div className="wrap">
         <Reveal>
           <p className="eyebrow text-pine">Live work</p>
-          <h2 className="h2 mt-4 max-w-3xl">Two products you can open right now.</h2>
+          <h2 className="h2 mt-4 max-w-3xl">Two live products I build and run.</h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-stone">
-            Both work on live speech, where there is no time to fix a wrong answer after the fact.
+            Both work on live speech. One translates it for a room, the other takes orders with it.
           </p>
         </Reveal>
         <div className="mt-16 space-y-20 sm:space-y-28">

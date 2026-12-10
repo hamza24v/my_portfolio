@@ -9,7 +9,7 @@ export function Enterprise() {
           <p className="eyebrow text-amber">Enterprise AI</p>
           <h2 className="h2 mt-4 max-w-3xl">The day job: AI inside a public pension system.</h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-mist">{enterprise.role}.</p>
-          <p className="mt-1 font-mono text-xs text-mist/70">{enterprise.note}</p>
+          <p className="mt-1 font-mono text-xs text-mist">{enterprise.note}</p>
         </Reveal>
         <div className="mt-14 grid gap-px overflow-hidden rounded-2xl bg-white/10 md:grid-cols-2 lg:grid-cols-3">
           {enterprise.items.map((item, i) => (
