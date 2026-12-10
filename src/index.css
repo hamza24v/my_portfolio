@@ -1,42 +1,78 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+@theme {
+  --color-ink: #0a0e13;
+  --color-deep: #101822;
+  --color-panel: #16202c;
+  --color-paper: #f6f2ea;
+  --color-sand: #ebe4d6;
+  --color-char: #1a2129;
+  --color-stone: #434b55;
+  --color-mist: #b6c1cc;
+  --color-amber: #f0b34a;
+  --color-mint: #58d6a9;
+  --color-pine: #11503d;
+
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-body {
-  @apply bg-ink font-sans text-char antialiased;
+/* Keep Tailwind 3's defaults that v4 changed: gray borders and pointer buttons. */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
-::selection {
-  background: #f0b34a;
-  color: #0a0e13;
+@utility wrap {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
 }
 
-:focus-visible {
-  outline: 2px solid #f0b34a;
-  outline-offset: 3px;
-  border-radius: 4px;
+@utility eyebrow {
+  @apply font-mono text-[13px] font-medium uppercase tracking-[0.16em];
 }
 
-@layer components {
-  .wrap {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+@utility h2 {
+  @apply font-display text-3xl font-medium leading-tight tracking-tight sm:text-5xl/none;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-amber px-6 py-3 text-sm font-semibold text-ink transition-transform duration-200 hover:-translate-y-0.5;
+}
+
+@utility chip {
+  @apply rounded-full border px-3 py-1.5 text-sm font-medium;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
-  .eyebrow {
-    @apply font-mono text-[13px] font-medium uppercase tracking-[0.16em];
+
+  body {
+    @apply bg-ink font-sans text-char antialiased;
   }
-  .h2 {
-    @apply font-display text-3xl font-medium leading-tight tracking-tight sm:text-5xl;
+
+  ::selection {
+    background: #f0b34a;
+    color: #0a0e13;
   }
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-amber px-6 py-3 text-sm font-semibold text-ink transition-transform duration-200 hover:-translate-y-0.5;
-  }
-  .chip {
-    @apply rounded-full border px-3 py-1.5 text-sm font-medium;
+
+  :focus-visible {
+    outline: 2px solid #f0b34a;
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 }
 
@@ -95,7 +131,7 @@ body {
 }
 
 .skip-link {
-  @apply absolute left-4 top-4 z-[60] -translate-y-24 rounded-full bg-amber px-5 py-3 text-sm font-semibold text-ink;
+  @apply absolute left-4 top-4 z-60 -translate-y-24 rounded-full bg-amber px-5 py-3 text-sm font-semibold text-ink;
 }
 .skip-link:focus {
   @apply translate-y-0;
