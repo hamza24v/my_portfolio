@@ -5,7 +5,7 @@ import Reveal from "./Reveal";
 
 const empty = { name: "", email: "", message: "" };
 const field =
-  "mt-2 w-full rounded-lg border border-white/15 bg-ink/60 px-4 py-3 text-paper placeholder:text-mist/50 focus:border-amber focus:outline-none";
+  "mt-2 w-full rounded-lg border border-white/40 bg-ink/60 px-4 py-3 text-paper placeholder:text-mist/50 focus:border-amber focus:outline-none";
 
 export default function Contact() {
   const [form, setForm] = useState(empty);
@@ -50,11 +50,11 @@ export default function Contact() {
           <p className="mt-5 max-w-md text-lg leading-relaxed text-mist">
             Tell me what you need built, fixed or made faster, and by when. Hiring for a role? Write to me here too.
           </p>
-          <div className="mt-8 flex gap-6 text-sm font-medium">
-            <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="underline decoration-white/30 underline-offset-4 hover:decoration-amber">
+          <div className="mt-6 flex gap-8 text-base font-medium">
+            <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center underline decoration-white/50 underline-offset-4 hover:decoration-amber">
               LinkedIn <span aria-hidden="true">↗</span>
             </a>
-            <a href={links.github} target="_blank" rel="noopener noreferrer" className="underline decoration-white/30 underline-offset-4 hover:decoration-amber">
+            <a href={links.github} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center underline decoration-white/50 underline-offset-4 hover:decoration-amber">
               GitHub <span aria-hidden="true">↗</span>
             </a>
           </div>
@@ -93,7 +93,7 @@ export default function Contact() {
           </form>
         </Reveal>
       </div>
-      <footer className="wrap mt-20 flex flex-wrap justify-between gap-3 border-t border-white/10 pt-6 font-mono text-xs text-mist">
+      <footer className="wrap mt-20 flex flex-wrap justify-between gap-3 border-t border-white/10 pt-6 text-sm text-mist">
         <span>© 2026 Hamza Shueib · Hamza Develops</span>
         <span>Every visual on this page is drawn in code.</span>
       </footer>

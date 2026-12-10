@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useMotionPaused } from "../motion";
 import { projects } from "../content";
 import Reveal from "./Reveal";
 
@@ -13,8 +14,10 @@ function FahmScreen() {
   const [index, setIndex] = useState(0);
   const [isShown, setIsShown] = useState(true);
 
+  const isPaused = useMotionPaused();
+
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (isPaused) return;
     let swap;
     const timer = setInterval(() => {
       setIsShown(false);
@@ -27,13 +30,13 @@ function FahmScreen() {
       clearInterval(timer);
       clearTimeout(swap);
     };
-  }, []);
+  }, [isPaused]);
 
   const caption = captions[index];
 
   return (
     <div aria-hidden="true" className="rounded-2xl bg-[#081d17] p-5 shadow-2xl shadow-black/30 ring-1 ring-white/10 sm:p-7">
-      <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-emerald-100/60">
+      <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.18em] text-emerald-100">
         <span>Main hall display</span>
         <span className="flex items-center gap-2 text-mint">
           <span className="live-dot h-1.5 w-1.5 rounded-full bg-mint" />
@@ -45,7 +48,7 @@ function FahmScreen() {
       </p>
       <div className="mt-6 border-t border-white/10 pt-5">
         <div className={`caption-swap min-h-[5.5rem] ${isShown ? "opacity-100" : "opacity-0"}`}>
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-amber">{caption.label}</p>
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-amber">{caption.label}</p>
           <p lang={caption.lang} dir={caption.dir} className="mt-2 text-xl leading-relaxed text-paper sm:text-2xl">
             {caption.text}
           </p>
@@ -53,7 +56,7 @@ function FahmScreen() {
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
         {["English", "اردو", "Soomaali", "Türkçe", "বাংলা"].map((language) => (
-          <span key={language} className="chip border-white/15 text-emerald-100/70">
+          <span key={language} className="chip border-white/30 text-emerald-100">
             {language}
           </span>
         ))}
@@ -65,7 +68,7 @@ function FahmScreen() {
 function ServeScreen() {
   return (
     <div aria-hidden="true" className="rounded-2xl bg-deep p-5 shadow-2xl shadow-black/30 ring-1 ring-white/10 sm:p-7">
-      <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-mist">
+      <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.18em] text-mist">
         <span>Guest ordering · Table 12</span>
         <span className="flex h-4 items-center gap-[3px]">
           {[0, 1, 2, 3, 4, 5, 6].map((i) => (
@@ -82,7 +85,7 @@ function ServeScreen() {
         </p>
       </div>
       <div className="mt-6 rounded-xl border border-white/10 bg-ink/60 p-4">
-        <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-mist">
+        <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.18em] text-mist">
           <span>Your order</span>
           <span className="text-mint">Sent to the counter</span>
         </div>
@@ -111,10 +114,10 @@ function Project({ project, isFlipped }) {
         <p className="eyebrow text-pine">{project.tag}</p>
         <h3 className="mt-3 font-display text-3xl font-medium tracking-tight sm:text-4xl">{project.name}</h3>
         <p className="mt-2 text-lg text-stone">{project.headline}</p>
-        <p className="mt-5 leading-relaxed text-char/85">{project.body}</p>
+        <p className="mt-5 leading-relaxed text-char">{project.body}</p>
         <ul className="mt-5 space-y-3">
           {project.points.map((point) => (
-            <li key={point} className="flex gap-3 leading-relaxed text-char/85">
+            <li key={point} className="flex gap-3 leading-relaxed text-char">
               <svg aria-hidden="true" viewBox="0 0 16 16" className="mt-1.5 h-3.5 w-3.5 flex-none text-pine">
                 <path d="M2 8.5l4 4 8-9" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -125,7 +128,7 @@ function Project({ project, isFlipped }) {
         {project.stack.length > 0 && (
           <div className="mt-6 flex flex-wrap gap-2">
             {project.stack.map((item) => (
-              <span key={item} className="chip border-char/15 text-stone">
+              <span key={item} className="chip border-char/30 bg-white/70 text-char">
                 {item}
               </span>
             ))}
@@ -135,7 +138,7 @@ function Project({ project, isFlipped }) {
           href={project.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-7 inline-flex items-center gap-2 font-semibold text-char underline decoration-pine/40 underline-offset-4 hover:decoration-pine"
+          className="mt-5 inline-flex min-h-[44px] items-center gap-2 font-semibold text-char underline decoration-pine/40 underline-offset-4 hover:decoration-pine"
         >
           Visit {project.hrefLabel}
           <span aria-hidden="true">↗</span>
@@ -143,7 +146,7 @@ function Project({ project, isFlipped }) {
       </div>
       <div className={isFlipped ? "lg:order-1" : ""}>
         <Screen />
-        <p className="mt-3 text-center font-mono text-[11px] text-stone">{project.screenNote}</p>
+        <p className="mt-3 text-center text-sm text-stone">{project.screenNote}</p>
       </div>
     </Reveal>
   );

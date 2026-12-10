@@ -15,11 +15,11 @@ export function Services() {
         </Reveal>
         <div className="mt-12 grid gap-6 sm:grid-cols-2">
           {services.map((item, i) => (
-            <Reveal key={item.title} delay={(i % 2) * 80} className="flex flex-col rounded-2xl border border-char/10 bg-white/60 p-7">
+            <Reveal key={item.title} delay={(i % 2) * 80} className="flex flex-col rounded-2xl border border-char/20 bg-white/60 p-7">
               <h3 className="font-display text-2xl font-medium leading-snug">{item.title}</h3>
-              <p className="mt-3 flex-1 leading-relaxed text-char/85">{item.body}</p>
-              <p className="mt-5 border-t border-char/10 pt-4 text-sm leading-relaxed text-stone">
-                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-pine">Proof </span>
+              <p className="mt-3 flex-1 leading-relaxed text-char">{item.body}</p>
+              <p className="mt-5 border-t border-char/20 pt-4 text-sm leading-relaxed text-stone">
+                <span className="font-mono text-[13px] uppercase tracking-[0.18em] text-pine">Proof </span>
                 {item.proof}
               </p>
             </Reveal>
@@ -28,7 +28,7 @@ export function Services() {
         <ol className="mt-14 grid gap-8 sm:grid-cols-3">
           {process.map((step, i) => (
             <Reveal as="li" key={step.title} delay={i * 80} className="border-t border-char/20 pt-5">
-              <p className="font-mono text-xs text-pine">0{i + 1}</p>
+              <p className="font-mono text-sm font-medium text-pine">0{i + 1}</p>
               <h3 className="mt-2 font-display text-xl font-medium">{step.title}</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-stone">{step.body}</p>
             </Reveal>
@@ -57,7 +57,7 @@ export function Enterprise() {
           <p className="eyebrow text-amber">Enterprise AI</p>
           <h2 className="h2 mt-4 max-w-3xl">The day job: AI inside a public pension system.</h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-mist">{enterprise.role}.</p>
-          <p className="mt-1 font-mono text-xs text-mist">{enterprise.note}</p>
+          <p className="mt-1 font-mono text-sm text-mist">{enterprise.note}</p>
         </Reveal>
         <div className="mt-14 grid gap-px overflow-hidden rounded-2xl bg-white/10 md:grid-cols-2 lg:grid-cols-3">
           {enterprise.items.map((item, i) => (
@@ -65,7 +65,7 @@ export function Enterprise() {
               <h3 className="font-display text-xl font-medium leading-snug">{item.title}</h3>
               <p className="mt-3 flex-1 text-[15px] leading-relaxed text-mist">{item.body}</p>
               {item.status && (
-                <p className="mt-5 w-fit rounded-full border border-amber/40 px-3 py-1 font-mono text-[11px] tracking-wide text-amber">
+                <p className="mt-5 w-fit rounded-full border border-amber/60 px-3 py-1.5 text-sm font-medium text-amber">
                   Status: {item.status}
                 </p>
               )}
@@ -110,14 +110,14 @@ export function Experience() {
           <ol className="mt-10">
             {experience.map((job) => (
               <Reveal as="li" key={job.role + job.dates} className="grid gap-1 border-t border-char/15 py-6 sm:grid-cols-[11rem_1fr] sm:gap-6">
-                <p className="font-mono text-xs leading-6 text-stone">{job.dates}</p>
+                <p className="font-mono text-sm font-medium leading-6 text-char">{job.dates}</p>
                 <div>
                   <h3 className="font-semibold">
                     {job.role} <span className="font-normal text-stone">· {job.org}</span>
                   </h3>
-                  {job.body && <p className="mt-2 text-[15px] leading-relaxed text-char/80">{job.body}</p>}
+                  {job.body && <p className="mt-2 text-[15px] leading-relaxed text-char">{job.body}</p>}
                   {job.points && (
-                    <ul className="mt-3 list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-char/80 marker:text-pine">
+                    <ul className="mt-3 list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-char marker:text-pine">
                       {job.points.map((point) => (
                         <li key={point}>{point}</li>
                       ))}
@@ -135,7 +135,7 @@ export function Experience() {
         </div>
         <Reveal className="lg:pt-24">
           <h3 className="eyebrow text-pine">Education</h3>
-          <ul className="mt-4 space-y-2 text-[15px] text-char/85">
+          <ul className="mt-4 space-y-2 text-[15px] text-char">
             {education.map((line) => (
               <li key={line}>{line}</li>
             ))}
@@ -145,7 +145,7 @@ export function Experience() {
               <h3 className="eyebrow text-pine">{group.label}</h3>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {group.items.map((item) => (
-                  <li key={item} className="chip border-char/20 text-char/80">
+                  <li key={item} className="chip border-char/30 bg-white/70 text-char">
                     {item}
                   </li>
                 ))}
@@ -168,7 +168,7 @@ export function Testimonials() {
         </Reveal>
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
           {testimonials.map((item, i) => (
-            <Reveal as="figure" key={item.name} delay={i * 80} className="flex flex-col rounded-2xl border border-char/10 bg-white/60 p-7">
+            <Reveal as="figure" key={item.name} delay={i * 80} className="flex flex-col rounded-2xl border border-char/20 bg-white/60 p-7">
               <blockquote className="flex-1 font-display text-xl leading-snug">&ldquo;{item.quote}&rdquo;</blockquote>
               <figcaption className="mt-6 text-sm">
                 <span className="font-semibold">{item.name}</span>
