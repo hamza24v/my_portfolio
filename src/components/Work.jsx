@@ -152,7 +152,7 @@ function Project({ project, isFlipped }) {
 
 export default function Work() {
   return (
-    <section id="work" className="bg-paper py-20 sm:py-28">
+    <section id="work" className="bg-sand py-20 sm:py-28">
       <div className="wrap">
         <Reveal>
           <p className="eyebrow text-pine">Products</p>

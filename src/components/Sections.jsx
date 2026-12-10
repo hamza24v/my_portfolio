@@ -1,5 +1,53 @@
-import { education, enterprise, experience, principles, skills, testimonials } from "../content";
+import { education, enterprise, experience, principles, process, services, skills, testimonials } from "../content";
 import Reveal from "./Reveal";
+
+export function Services() {
+  return (
+    <section id="services" className="bg-paper py-20 sm:py-28">
+      <div className="wrap">
+        <Reveal>
+          <p className="eyebrow text-pine">Services</p>
+          <h2 className="h2 mt-4 max-w-3xl">What I can build for you.</h2>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-stone">
+            I take on a small number of freelance projects for teams and founders. Each service below is
+            something I have already done for a client or in my own products.
+          </p>
+        </Reveal>
+        <div className="mt-12 grid gap-6 sm:grid-cols-2">
+          {services.map((item, i) => (
+            <Reveal key={item.title} delay={(i % 2) * 80} className="flex flex-col rounded-2xl border border-char/10 bg-white/60 p-7">
+              <h3 className="font-display text-2xl font-medium leading-snug">{item.title}</h3>
+              <p className="mt-3 flex-1 leading-relaxed text-char/85">{item.body}</p>
+              <p className="mt-5 border-t border-char/10 pt-4 text-sm leading-relaxed text-stone">
+                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-pine">Proof </span>
+                {item.proof}
+              </p>
+            </Reveal>
+          ))}
+        </div>
+        <ol className="mt-14 grid gap-8 sm:grid-cols-3">
+          {process.map((step, i) => (
+            <Reveal as="li" key={step.title} delay={i * 80} className="border-t border-char/20 pt-5">
+              <p className="font-mono text-xs text-pine">0{i + 1}</p>
+              <h3 className="mt-2 font-display text-xl font-medium">{step.title}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-stone">{step.body}</p>
+            </Reveal>
+          ))}
+        </ol>
+        <Reveal className="mt-12">
+          <a href="#contact" className="btn bg-char text-paper">
+            Start a project
+          </a>
+          <p className="mt-6 max-w-2xl text-sm leading-relaxed text-stone">
+            Freelance work is separate from my day job. I do it on my own time and equipment, and I do not take
+            projects from public retirement systems, government agencies, or anyone who does business with my
+            employer.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
 
 export function Enterprise() {
   return (
@@ -68,6 +116,18 @@ export function Experience() {
                     {job.role} <span className="font-normal text-stone">· {job.org}</span>
                   </h3>
                   {job.body && <p className="mt-2 text-[15px] leading-relaxed text-char/80">{job.body}</p>}
+                  {job.points && (
+                    <ul className="mt-3 list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-char/80 marker:text-pine">
+                      {job.points.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {job.why && (
+                    <p className="mt-4 border-l-2 border-pine/50 pl-4 text-[15px] leading-relaxed text-char">
+                      <span className="font-semibold">Why it mattered.</span> {job.why}
+                    </p>
+                  )}
                 </div>
               </Reveal>
             ))}

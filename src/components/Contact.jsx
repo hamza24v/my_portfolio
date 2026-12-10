@@ -46,9 +46,9 @@ export default function Contact() {
       <div className="wrap grid gap-12 lg:grid-cols-2 lg:gap-20">
         <Reveal>
           <p className="eyebrow text-amber">Contact</p>
-          <h2 className="h2 mt-4">Have an AI system that has to work? Let&rsquo;s talk.</h2>
+          <h2 className="h2 mt-4">Have a project that has to work? Let&rsquo;s talk.</h2>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-mist">
-            Send a note about the role, the project or the problem. You can also find me on LinkedIn and GitHub.
+            Tell me what you need built, fixed or made faster, and by when. Hiring for a role? Write to me here too.
           </p>
           <div className="mt-8 flex gap-6 text-sm font-medium">
             <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="underline decoration-white/30 underline-offset-4 hover:decoration-amber">
@@ -94,7 +94,7 @@ export default function Contact() {
         </Reveal>
       </div>
       <footer className="wrap mt-20 flex flex-wrap justify-between gap-3 border-t border-white/10 pt-6 font-mono text-xs text-mist">
-        <span>© 2026 Hamza Shueib</span>
+        <span>© 2026 Hamza Shueib · Hamza Develops</span>
         <span>Every visual on this page is drawn in code.</span>
       </footer>
     </section>
