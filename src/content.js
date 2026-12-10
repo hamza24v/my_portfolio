@@ -64,11 +64,12 @@ export const enterprise = {
     },
     {
       title: "Evaluation you can rerun",
-      body: "For that assistant, designed evaluation datasets covering current, historical and future periods, plus a regression prompt suite, so its recommendations can be retested against expected outcomes.",
+      body: "For the proxy-voting research assistant, designed evaluation datasets covering current, historical and future periods, plus a regression prompt suite, so its recommendations can be retested against expected outcomes.",
+      status: "Proof of concept",
     },
     {
       title: "A shared marketplace of agent skills",
-      body: "Co-founded an enterprise-wide repository of reusable agent skills, MCP integrations and a developer plugin, with pull-request review, code ownership and an automated security scan before anything is published.",
+      body: "Co-founded an enterprise-wide repository of reusable agent skills, MCP integrations and a developer plugin, with pull-request review, code ownership and an automated security scan gate.",
     },
     {
       title: "The first internal MCP server",

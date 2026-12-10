@@ -154,7 +154,7 @@ export default function Work() {
       <div className="wrap">
         <Reveal>
           <p className="eyebrow text-pine">Live work</p>
-          <h2 className="h2 mt-4 max-w-3xl">Two live products I build and run.</h2>
+          <h2 className="h2 mt-4 max-w-3xl">Two live products I build and operate.</h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-stone">
             Both work on live speech. One translates it for a room, the other takes orders with it.
           </p>

@@ -50,7 +50,7 @@ export default function Hero() {
           </h1>
           <p className="mt-7 max-w-2xl text-lg leading-relaxed text-mist sm:text-xl">
             I&rsquo;m Hamza Shueib. By day I build and evaluate AI agents inside a public pension system, with
-            people keeping the decision. On nights and weekends I build and run two live products: voice ordering
+            people keeping the decision. Outside work I build and operate two live products: voice ordering
             for restaurants and live translation for Islamic gatherings.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
