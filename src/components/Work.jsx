@@ -122,13 +122,15 @@ function Project({ project, isFlipped }) {
             </li>
           ))}
         </ul>
-        <div className="mt-6 flex flex-wrap gap-2">
-          {project.stack.map((item) => (
-            <span key={item} className="chip border-char/15 text-stone">
-              {item}
-            </span>
-          ))}
-        </div>
+        {project.stack.length > 0 && (
+          <div className="mt-6 flex flex-wrap gap-2">
+            {project.stack.map((item) => (
+              <span key={item} className="chip border-char/15 text-stone">
+                {item}
+              </span>
+            ))}
+          </div>
+        )}
         <a
           href={project.href}
           target="_blank"

@@ -24,9 +24,8 @@ export const projects = [
     points: [
       "Shipped a Square POS OAuth integration, so merchants connect their own Square account for guest payments.",
       "Ran a live café pilot and used its results to re-prioritize the product toward line-skipping ordering.",
-      "React portals, Node.js services behind Traefik and Docker, Supabase/PostgreSQL, and a realtime voice layer on OpenAI's GPT Live.",
     ],
-    stack: ["React", "Node.js", "Supabase", "Docker", "OpenAI realtime voice"],
+    stack: [],
     href: "https://serveos.ai",
     hrefLabel: "serveos.ai",
   },
