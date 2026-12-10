@@ -27,7 +27,7 @@ body {
     @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
   .eyebrow {
-    @apply font-mono text-xs uppercase tracking-[0.18em];
+    @apply font-mono text-[13px] font-medium uppercase tracking-[0.16em];
   }
   .h2 {
     @apply font-display text-3xl font-medium leading-tight tracking-tight sm:text-5xl;
@@ -36,7 +36,7 @@ body {
     @apply inline-flex items-center justify-center gap-2 rounded-full bg-amber px-6 py-3 text-sm font-semibold text-ink transition-transform duration-200 hover:-translate-y-0.5;
   }
   .chip {
-    @apply rounded-full border px-3 py-1 font-mono text-[11px] tracking-wide;
+    @apply rounded-full border px-3 py-1.5 text-sm font-medium;
   }
 }
 
@@ -92,6 +92,21 @@ body {
 
 .caption-swap {
   transition: opacity 0.45s ease;
+}
+
+.skip-link {
+  @apply absolute left-4 top-4 z-[60] -translate-y-24 rounded-full bg-amber px-5 py-3 text-sm font-semibold text-ink;
+}
+.skip-link:focus {
+  @apply translate-y-0;
+}
+
+.motion-paused .voice-bar,
+.motion-paused .live-dot {
+  animation: none;
+}
+.motion-paused .voice-bar {
+  transform: scaleY(0.6);
 }
 
 @media (prefers-reduced-motion: reduce) {

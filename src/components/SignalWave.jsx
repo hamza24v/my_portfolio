@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { isMotionPaused, subscribeMotion } from "../motion";
 
 // The page motif: a raw, noisy signal (amber) passes a gate and comes out as
 // a clean, checked one (mint). Drawn on canvas, paused when out of view.
@@ -25,7 +26,6 @@ export default function SignalWave() {
   useEffect(() => {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let width = 0;
     let height = 0;
     let frame = 0;
@@ -100,7 +100,7 @@ export default function SignalWave() {
     };
     const start = () => {
       cancelAnimationFrame(frame);
-      if (!reduced && isVisible && !document.hidden) frame = requestAnimationFrame(loop);
+      if (!isMotionPaused() && isVisible && !document.hidden) frame = requestAnimationFrame(loop);
     };
 
     resize();
@@ -118,10 +118,12 @@ export default function SignalWave() {
     io.observe(canvas);
     window.addEventListener("resize", onResize);
     document.addEventListener("visibilitychange", start);
+    const unsubscribe = subscribeMotion(start);
 
     return () => {
       cancelAnimationFrame(frame);
       io.disconnect();
+      unsubscribe();
       window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", start);
     };
@@ -131,9 +133,9 @@ export default function SignalWave() {
     <div aria-hidden="true" className="relative">
       <canvas ref={canvasRef} className="block h-28 w-full sm:h-40" />
       <div className="wrap relative">
-        <div className="flex justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-mist sm:text-[11px]">
+        <div className="flex justify-between font-mono text-xs uppercase tracking-[0.2em] text-mist sm:text-[13px]">
           <span>The demo</span>
-          <span className="text-mint/80">Evaluated and checked</span>
+          <span className="text-mint">Evaluated and checked</span>
         </div>
       </div>
     </div>
