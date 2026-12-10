@@ -3,7 +3,7 @@ import emailjs from "@emailjs/browser";
 import { links } from "../content";
 import Reveal from "./Reveal";
 
-const empty = { name: "", email: "", message: "" };
+const empty = { name: "", email: "", message: "", website: "" };
 const field =
   "mt-2 w-full rounded-lg border border-white/15 bg-ink/60 px-4 py-3 text-paper placeholder:text-mist/50 focus:border-amber focus:outline-none";
 
@@ -15,6 +15,12 @@ export default function Contact() {
 
   const onSubmit = (e) => {
     e.preventDefault();
+    // Bots fill the hidden "website" field; people never see it.
+    if (form.website) {
+      setForm(empty);
+      setStatus("sent");
+      return;
+    }
     setStatus("sending");
     emailjs
       .send(
@@ -22,9 +28,7 @@ export default function Contact() {
         import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
         {
           from_name: form.name,
-          to_name: "Hamza Shueib",
           from_email: form.email,
-          to_email: "hamzashueib23@gmail.com",
           message: form.message,
         },
         import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
@@ -61,6 +65,10 @@ export default function Contact() {
         </Reveal>
         <Reveal delay={100}>
           <form onSubmit={onSubmit} className="rounded-2xl bg-deep p-6 ring-1 ring-white/10 sm:p-8">
+            <label className="hidden" aria-hidden="true">
+              Website
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={onChange} />
+            </label>
             <label className="block text-sm font-medium">
               Your name
               <input type="text" name="name" required autoComplete="name" value={form.name} onChange={onChange} className={field} />

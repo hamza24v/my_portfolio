@@ -6,7 +6,9 @@ import '@fontsource-variable/fraunces'
 import '@fontsource-variable/inter'
 import './index.css'
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+// The build prerenders the page into #root; hydrate it rather than redraw it.
+ReactDOM.hydrateRoot(
+  document.getElementById('root'),
   <React.StrictMode>
     <App />
   </React.StrictMode>,
