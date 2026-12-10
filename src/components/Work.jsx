@@ -153,10 +153,10 @@ export default function Work() {
     <section id="work" className="bg-paper py-20 sm:py-28">
       <div className="wrap">
         <Reveal>
-          <p className="eyebrow text-pine">Live work</p>
-          <h2 className="h2 mt-4 max-w-3xl">Two live products I build and operate.</h2>
+          <p className="eyebrow text-pine">Products</p>
+          <h2 className="h2 mt-4 max-w-3xl">Two products I build and operate.</h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-stone">
-            Both work on live speech. One translates it for a room, the other takes orders with it.
+            Both work on speech as it is spoken. One takes orders with it, the other translates it for a room.
           </p>
         </Reveal>
         <div className="mt-16 space-y-20 sm:space-y-28">
