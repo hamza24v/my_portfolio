@@ -80,7 +80,7 @@ export const projects = [
 
 export const enterprise = {
   role: "AI Solutions Analyst at OPERS, the Ohio Public Employees Retirement System",
-  note: "Official job title: Full Stack Developer I. In this role since July 2026.",
+  note: "Moved laterally into this role in July 2026, selected ahead of its standard 4-year experience requirement. Official job title: Full Stack Developer I.",
   items: [
     {
       title: "A research assistant that leaves the decision with people",
@@ -136,7 +136,7 @@ export const experience = [
     role: "AI Solutions Analyst",
     org: "OPERS",
     dates: "Jul 2026 – present",
-    body: "Enterprise AI agents, evaluation and developer enablement, working with Governance, HR and IT. Official job title: Full Stack Developer I. The projects are described under Enterprise AI above.",
+    body: "Enterprise AI agents, evaluation and developer enablement, working with Governance, HR and IT. A lateral move, selected ahead of the role's standard 4-year experience requirement. Official job title: Full Stack Developer I. The projects are described under Enterprise AI above.",
   },
   {
     role: "Full Stack Developer I",
